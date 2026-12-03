@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/gallery", label: "Gallery" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/enter", label: "Enter Your Pet" },
+  { href: "/about", label: "About" },
 ];
 
 export function Nav() {
