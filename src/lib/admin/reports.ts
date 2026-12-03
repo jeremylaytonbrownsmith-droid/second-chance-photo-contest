@@ -13,6 +13,7 @@ export interface EntryReportRow {
   voteCount: number;
   totalRaisedCents: number;
   shareApproved: boolean;
+  photoUrl: string;
 }
 
 /** One row per entry with its total dollars raised (entry fee + every vote
@@ -50,6 +51,7 @@ export async function getEntryReportRows(contestId: string): Promise<EntryReport
     voteCount: entry.voteCount,
     totalRaisedCents: totalsByEntry.get(entry.id) ?? 0,
     shareApproved: entry.shareApproved,
+    photoUrl: entry.photoUrl,
   }));
 }
 
