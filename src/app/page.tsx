@@ -6,6 +6,7 @@ import { getActiveSponsors } from "@/lib/sponsors";
 import { goalProgress } from "@/lib/pricing";
 import { theme } from "@/lib/theme";
 import { Countdown } from "@/components/Countdown";
+import { SponsorLogo } from "@/components/SponsorLogo";
 import { formatRelativeTime } from "@/lib/format-relative-time";
 import { HeroCollage } from "./HeroCollage";
 
@@ -61,7 +62,7 @@ export default async function HomePage() {
         <HeroCollage pool={showcaseEntries.map((entry) => ({ id: entry.id, photoUrl: entry.photoUrl }))} />
         <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-4 rounded-2xl px-4 py-6 lg:bg-brand-accent/90 lg:backdrop-blur-sm">
           <h1 className="text-5xl font-extrabold tracking-tight text-brand-primary-dark sm:text-6xl">
-            Pet Photo Contest
+            {contest?.name ?? "Pet Photo Contest"}
           </h1>
           <p className="max-w-lg text-lg text-neutral-600">
             Enter your pet or vote for your favorites — help {theme.org.name} raise funds for pets in need. Every
@@ -295,30 +296,5 @@ export default async function HomePage() {
         </section>
       )}
     </main>
-  );
-}
-
-function SponsorLogo({
-  name,
-  logoUrl,
-  linkUrl,
-  size,
-}: {
-  name: string;
-  logoUrl: string;
-  linkUrl: string | null;
-  size: number;
-}) {
-  const image = (
-    <div className="relative" style={{ width: size, height: size }}>
-      <Image src={logoUrl} alt={name} fill sizes={`${size}px`} className="object-contain" />
-    </div>
-  );
-  return linkUrl ? (
-    <a href={linkUrl} target="_blank" rel="noopener noreferrer" title={name} className="transition-opacity duration-200 hover:opacity-80">
-      {image}
-    </a>
-  ) : (
-    <div title={name}>{image}</div>
   );
 }
